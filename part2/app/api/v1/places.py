@@ -21,6 +21,12 @@ class PlaceList(Resource):
     @ns.expect(place_model)
     def post(self):
         data = ns.payload
+        if data['price'] <= 0:
+            return {'error': 'Price must be positive'}, 400
+        if not (-90 <= data['latitude'] <= 90):
+            return {'error': 'Invalid latitude'}, 400
+        if not (-180 <= data['longitude'] <= 180):
+            return {'error': 'Invalid longitude'}, 400
         place = facade.create_place(data)
         if not place:
             return {'error': 'Owner not found'}, 404
@@ -41,3 +47,12 @@ class PlaceResource(Resource):
         if not place:
             return {'error': 'Place not found'}, 404
         return place.to_dict(), 200
+
+@ns.route('/<string:place_id>/reviews')
+class PlaceReviews(Resource):
+    def get(self, place_id):
+        place = facade.get_place(place_id)
+        if not place:
+            return {'error': 'Place not found'}, 404
+        reviews = facade.get_reviews_by_place(place_id)
+        return [r.to_dict() for r in reviews], 200

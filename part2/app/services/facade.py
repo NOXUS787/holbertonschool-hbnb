@@ -83,3 +83,6 @@ class HBnBFacade:
         return self.review_repo.delete(review_id)
 
 facade = HBnBFacade()
+def get_reviews_by_place(self, place_id):
+        return [r for r in self.review_repo.get_all()
+                if r.place_id == place_id]
