@@ -22,6 +22,9 @@ class HBnBFacade:
     def get_user(self, user_id):
         return self.user_repo.get(user_id)
 
+    def get_user_by_email(self, email):
+        return self.user_repo.get_by_attribute('email', email)
+
     def get_all_users(self):
         return self.user_repo.get_all()
 
@@ -82,7 +85,8 @@ class HBnBFacade:
     def delete_review(self, review_id):
         return self.review_repo.delete(review_id)
 
-facade = HBnBFacade()
-def get_reviews_by_place(self, place_id):
+    def get_reviews_by_place(self, place_id):
         return [r for r in self.review_repo.get_all()
                 if r.place_id == place_id]
+
+facade = HBnBFacade()
