@@ -7,6 +7,8 @@ the architecture, business logic design, and API interaction flows.
 
 - `0-package-diagram.md` — High-level package diagram showing the
   three-layer architecture and the facade pattern.
+- `1-class-diagram.md` — Detailed class diagram of the Business Logic
+  layer, covering entities, attributes, methods, and relationships.
 
 ## Architecture
 
