@@ -9,6 +9,8 @@ the architecture, business logic design, and API interaction flows.
   three-layer architecture and the facade pattern.
 - `1-class-diagram.md` — Detailed class diagram of the Business Logic
   layer, covering entities, attributes, methods, and relationships.
+- `2-sequence-diagrams.md` — Sequence diagrams for user registration,
+  place creation, review submission, and fetching a list of places.
 
 ## Architecture
 
