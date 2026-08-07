@@ -1,5 +1,8 @@
-flask
+Flask
 flask-restx
-flask-jwt-extended
-flask-sqlalchemy
-bcrypt
+Flask-Bcrypt
+Flask-JWT-Extended
+Flask-SQLAlchemy
+SQLAlchemy
+email-validator
+pytest

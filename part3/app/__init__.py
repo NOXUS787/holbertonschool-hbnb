@@ -1,33 +1,26 @@
+"""HBnB Flask application factory."""
+
 from flask import Flask
-from flask_restx import Api
-from flask_sqlalchemy import SQLAlchemy
-from flask_jwt_extended import JWTManager
+from flask_cors import CORS
 
-db = SQLAlchemy()
-jwt = JWTManager()
+from app.api.v1 import api
+from app.extensions import bcrypt, db, jwt
+from config import DevelopmentConfig
 
-def create_app(config_class="config.DevelopmentConfig"):
+
+def create_app(config_class=DevelopmentConfig):
     app = Flask(__name__)
     app.config.from_object(config_class)
 
     db.init_app(app)
+    bcrypt.init_app(app)
     jwt.init_app(app)
+    api.init_app(app)
+    CORS(app, resources={r"/api/*": {"origins": "*"}})
 
-    api = Api(app, version='1.0', title='HBnB API',
-              description='HBnB Evolution API',
-              authorizations={
-                  'Bearer': {
-                      'type': 'apiKey',
-                      'in': 'header',
-                      'name': 'Authorization'
-                  }
-              })
-
-    from app.api.v1 import users, places, reviews, amenities, auth
-    api.add_namespace(users.ns, path='/api/v1/users')
-    api.add_namespace(places.ns, path='/api/v1/places')
-    api.add_namespace(reviews.ns, path='/api/v1/reviews')
-    api.add_namespace(amenities.ns, path='/api/v1/amenities')
-    api.add_namespace(auth.ns, path='/api/v1/auth')
+    with app.app_context():
+        from app.models import Amenity, Place, Review, User
+        _ = (Amenity, Place, Review, User)
+        db.create_all()
 
     return app

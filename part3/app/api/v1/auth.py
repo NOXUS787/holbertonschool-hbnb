@@ -1,21 +1,30 @@
-from flask_restx import Namespace, Resource, fields
+from flask import request
 from flask_jwt_extended import create_access_token
-from app.services.facade import facade
+from flask_restx import Namespace, Resource, fields
 
-ns = Namespace('auth', description='Authentication operations')
+from app.services import facade
 
-login_model = ns.model('Login', {
-    'email': fields.String(required=True),
-    'password': fields.String(required=True)
-})
+api = Namespace("auth", description="Authentication operations")
 
-@ns.route('/login')
-class Login(Resource):
-    @ns.expect(login_model)
+login_model = api.model(
+    "Login",
+    {
+        "email": fields.String(required=True),
+        "password": fields.String(required=True)
+    }
+)
+
+
+@api.route("/login")
+class LoginResource(Resource):
+    @api.expect(login_model, validate=True)
     def post(self):
-        data = ns.payload
-        user = facade.get_user_by_email(data['email'])
-        if not user or not user.verify_password(data['password']):
-            return {'error': 'Invalid credentials'}, 401
-        token = create_access_token(identity=str(user.id))
-        return {'access_token': token}, 200
+        data = request.get_json() or {}
+        user = facade.get_user_by_email(data.get("email", ""))
+        if not user or not user.verify_password(data.get("password", "")):
+            return {"error": "Invalid email or password"}, 401
+        token = create_access_token(
+            identity=user.id,
+            additional_claims={"is_admin": user.is_admin}
+        )
+        return {"access_token": token, "user": user.to_dict()}, 200

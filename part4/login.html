@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HBnB — Login</title>
+  <link rel="icon" href="images/icon.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="brand">
+      <img src="images/logo.png" alt="HBnB logo" class="logo">
+      <span class="brand-name">HBnB</span>
+    </a>
+    <nav>
+      <a href="index.html">Places</a>
+      <a href="login.html" id="login-link" class="login-button">Login</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="auth-layout">
+      <div class="auth-photo" id="auth-photo">
+        <div class="auth-photo-quote">
+          <p>&ldquo;The best rooms don't just shelter you &mdash; they change how you see the city outside the window.&rdquo;</p>
+        </div>
+      </div>
+
+      <div class="auth-form-panel">
+        <form id="login-form" class="form" novalidate>
+          <div>
+            <span class="eyebrow">Welcome back</span>
+            <h1 class="page-title" style="font-size:1.6rem; margin-top:6px;">Log in to HBnB</h1>
+          </div>
+
+          <label for="email">
+            Email
+            <input type="email" id="email" name="email" required autocomplete="email">
+          </label>
+
+          <label for="password">
+            Password
+            <input type="password" id="password" name="password" required autocomplete="current-password">
+          </label>
+
+          <p id="login-message" class="form-message" role="alert"></p>
+
+          <button type="submit" class="submit-button">Log in</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2026 HBnB. All rights reserved.
+  </footer>
+
+  <script src="scripts.js"></script>
+</body>
+</html>

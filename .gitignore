@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+*~
+#*#
+.#*
+*.bak
+*.bak[0-9]
+venv/
+env/
+.venv/
+*_backup/
+*_backup_*/
+instance/
+*.db

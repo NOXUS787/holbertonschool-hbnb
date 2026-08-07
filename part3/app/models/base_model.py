@@ -1,18 +1,48 @@
-import uuid
-from datetime import datetime
+"""Common SQLAlchemy model functionality."""
+
+from datetime import datetime, timezone
+from uuid import uuid4
+
+from app.extensions import db
+
+
+def utc_now():
+    """Return the current timezone-aware UTC timestamp."""
+    return datetime.now(timezone.utc)
+
 
 class BaseModel:
-    def __init__(self):
-        self.id = str(uuid.uuid4())
-        self.created_at = datetime.now()
-        self.updated_at = datetime.now()
+    """Base class containing common entity attributes."""
+
+    id = db.Column(
+        db.String(36),
+        primary_key=True,
+        default=lambda: str(uuid4())
+    )
+    created_at = db.Column(
+        db.DateTime(timezone=True),
+        nullable=False,
+        default=utc_now
+    )
+    updated_at = db.Column(
+        db.DateTime(timezone=True),
+        nullable=False,
+        default=utc_now,
+        onupdate=utc_now
+    )
 
     def save(self):
-        self.updated_at = datetime.now()
+        """Refresh the model's update timestamp."""
+        self.updated_at = utc_now()
 
-    def to_dict(self):
-        return {
-            'id': self.id,
-            'created_at': self.created_at.isoformat(),
-            'updated_at': self.updated_at.isoformat()
-        }
+    def update(self, data):
+        """Update allowed attributes from a dictionary."""
+        for key, value in data.items():
+            if hasattr(self, key):
+                setattr(self, key, value)
+        self.save()
+
+    @staticmethod
+    def serialize_datetime(value):
+        """Serialize a datetime value safely."""
+        return value.isoformat() if value else None

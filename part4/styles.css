@@ -1,0 +1,720 @@
+/* =========================================================
+   HBnB — Boutique Editorial Stylesheet
+   Palette: espresso ink + warm parchment + oxblood + antique brass
+   Type: Fraunces (display, editorial serif) / Inter (body, quiet workhorse)
+   Signature: brass wax-seal monogram + vintage luggage-tag price badge
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Core palette */
+  --ink: #241c15;
+  --ink-soft: #6b5e50;
+  --cream: #f6eee0;
+  --cream-deep: #efe1c6;
+  --card: #fffbf3;
+  --brick: #7a2e22;
+  --brick-dark: #5e2119;
+  --brass: #b08d3e;
+  --brass-light: #d9bd77;
+  --forest: #33422e;
+
+  /* Fixed per spec — cards must use exactly these */
+  --card-border: #ddd;
+  --card-margin: 20px;
+  --card-padding: 10px;
+  --card-radius: 10px;
+
+  --rule: #ddccaa;
+  --error: #9c3b26;
+  --success: #33422e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--ink);
+  background: var(--cream);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* Subtle paper grain overlay for the "rich texture" boutique feel */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.5;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.14  0 0 0 0 0.11  0 0 0 0 0.08  0 0 0 0.035 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+header, main, footer {
+  position: relative;
+  z-index: 1;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.1;
+  margin: 0 0 0.5em;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.eyebrow {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+
+/* ---------------------------------------------------------
+   Header / Navigation
+   --------------------------------------------------------- */
+
+header {
+  background: var(--ink);
+  color: var(--cream);
+  padding: 14px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  border-bottom: 3px solid var(--brass);
+}
+
+header .brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+}
+
+.logo {
+  height: 44px;
+  width: 44px;
+}
+
+header .brand-name {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--cream);
+  letter-spacing: 0.03em;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+nav a:not(.login-button) {
+  position: relative;
+  text-decoration: none;
+  color: var(--cream);
+  font-weight: 500;
+  font-size: 0.92rem;
+  opacity: 0.88;
+  padding-bottom: 3px;
+}
+
+nav a:not(.login-button)::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--brass-light);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.25s ease;
+}
+
+nav a:not(.login-button):hover {
+  opacity: 1;
+}
+
+nav a:not(.login-button):hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.login-button {
+  display: inline-block;
+  background: var(--brass);
+  color: var(--ink) !important;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 9px 20px;
+  border-radius: 999px;
+  text-decoration: none !important;
+  opacity: 1 !important;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.login-button:hover {
+  background: var(--brass-light);
+  transform: translateY(-1px);
+}
+
+/* ---------------------------------------------------------
+   Main content wrapper
+   --------------------------------------------------------- */
+
+main {
+  flex: 1;
+  width: 100%;
+}
+
+.content {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 24px 64px;
+}
+
+.page-title {
+  font-size: 2.1rem;
+  margin-bottom: 8px;
+}
+
+.page-subtitle {
+  color: var(--ink-soft);
+  margin-bottom: 32px;
+  max-width: 60ch;
+}
+
+/* ---------------------------------------------------------
+   Hero (index + place pages)
+   --------------------------------------------------------- */
+
+.hero {
+  position: relative;
+  min-height: 46vh;
+  display: flex;
+  align-items: flex-end;
+  background-size: cover;
+  background-position: center;
+  color: var(--cream);
+  margin-bottom: 44px;
+  overflow: hidden;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(36, 28, 21, 0.15) 0%, rgba(36, 28, 21, 0.85) 100%);
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 48px 24px 40px;
+  width: 100%;
+  animation: heroRise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.hero-inner .eyebrow {
+  color: var(--brass-light);
+}
+
+.hero h1 {
+  color: var(--cream);
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  font-style: italic;
+  margin: 6px 0 10px;
+}
+
+.hero-rule {
+  width: 64px;
+  height: 2px;
+  background: var(--brass);
+  margin: 14px 0;
+  border: none;
+}
+
+.hero p.hero-desc {
+  max-width: 56ch;
+  color: var(--cream-deep);
+  font-size: 1.02rem;
+}
+
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-inner {
+    animation: none;
+  }
+}
+
+/* ---------------------------------------------------------
+   Filter bar (index page)
+   --------------------------------------------------------- */
+
+.filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.filter-bar label {
+  font-weight: 600;
+  color: var(--ink);
+  font-family: 'Fraunces', serif;
+}
+
+.filter-bar select {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  background: var(--card);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.filter-bar select:focus {
+  outline: 2px solid var(--brass);
+  outline-offset: 1px;
+}
+
+/* ---------------------------------------------------------
+   Place cards (index page)
+   --------------------------------------------------------- */
+
+#places-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+
+.place-card {
+  background: var(--card);
+  margin: var(--card-margin);
+  padding: var(--card-padding);
+  border: 1px solid var(--card-border);
+  border-radius: var(--card-radius);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 1px 3px rgba(36, 28, 21, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  opacity: 0;
+  transform: translateY(14px);
+  animation: cardIn 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+@keyframes cardIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .place-card {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.place-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px rgba(36, 28, 21, 0.16);
+}
+
+.place-card .card-photo {
+  position: relative;
+  border-radius: calc(var(--card-radius) - 4px);
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: var(--cream-deep);
+}
+
+.place-card .card-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(1.02) contrast(1.02);
+  transition: transform 0.5s ease;
+}
+
+.place-card:hover .card-photo img {
+  transform: scale(1.06);
+}
+
+.place-price-tag {
+  position: absolute;
+  top: 10px;
+  right: -6px;
+  background: var(--brick);
+  color: var(--cream);
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 5px 14px 5px 12px;
+  border-radius: 3px 3px 3px 12px;
+  box-shadow: 0 3px 8px rgba(36, 28, 21, 0.35);
+  transform: rotate(3deg);
+}
+
+.place-card h3 {
+  font-size: 1.15rem;
+  margin: 2px 2px 0;
+}
+
+.place-card .place-price {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  margin: 0 2px;
+}
+
+.details-button,
+.submit-button {
+  align-self: flex-start;
+  background: var(--brick);
+  color: var(--cream);
+  border: none;
+  padding: 9px 20px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+  text-decoration: none;
+  margin: 6px 2px 2px;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.details-button:hover,
+.submit-button:hover {
+  background: var(--brick-dark);
+  transform: translateY(-1px);
+}
+
+.empty-state {
+  color: var(--ink-soft);
+  font-style: italic;
+  padding: 24px 4px;
+}
+
+/* ---------------------------------------------------------
+   Place details page
+   --------------------------------------------------------- */
+
+.place-details {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: var(--card-radius);
+  margin: var(--card-margin) 0;
+  padding: calc(var(--card-padding) * 2.4);
+}
+
+.place-details h1 {
+  font-style: italic;
+  font-size: 2rem;
+}
+
+.place-info p {
+  margin: 8px 0;
+}
+
+.place-info .label {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  color: var(--brick);
+}
+
+.amenities-list {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.amenities-list li {
+  background: var(--cream-deep);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-size: 0.83rem;
+  color: var(--ink);
+}
+
+section#reviews {
+  margin-top: 44px;
+}
+
+section#reviews h2::after {
+  content: '';
+  display: block;
+  width: 48px;
+  height: 2px;
+  background: var(--brass);
+  margin-top: 10px;
+}
+
+.review-card {
+  background: var(--card);
+  margin: var(--card-margin) 0;
+  padding: calc(var(--card-padding) * 1.6);
+  border: 1px solid var(--card-border);
+  border-radius: var(--card-radius);
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.review-card.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .review-card {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.review-card .review-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.review-card .review-user {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.review-card .review-rating {
+  color: var(--brass);
+  letter-spacing: 1px;
+}
+
+.review-card .review-comment {
+  color: var(--ink);
+  margin: 0;
+}
+
+#add-review {
+  margin-top: 36px;
+}
+
+/* ---------------------------------------------------------
+   Auth-style forms (login + add review) — split panel
+   --------------------------------------------------------- */
+
+.auth-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: calc(100vh - 140px);
+}
+
+.auth-photo {
+  position: relative;
+  background-size: cover;
+  background-position: center;
+}
+
+.auth-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(200deg, rgba(36, 28, 21, 0.25) 0%, rgba(36, 28, 21, 0.75) 100%);
+}
+
+.auth-photo-quote {
+  position: relative;
+  z-index: 1;
+  color: var(--cream);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 48px;
+}
+
+.auth-photo-quote p {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 1.4rem;
+  max-width: 34ch;
+  line-height: 1.35;
+}
+
+.auth-form-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+}
+
+.form,
+form.form {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: var(--card-radius);
+  padding: 32px;
+  max-width: 420px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 0 8px 24px rgba(36, 28, 21, 0.06);
+}
+
+.form label {
+  font-weight: 600;
+  color: var(--ink);
+  font-size: 0.88rem;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form input,
+.form textarea,
+.form select {
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+  padding: 10px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--cream);
+  color: var(--ink);
+}
+
+.form input:focus,
+.form textarea:focus,
+.form select:focus {
+  outline: 2px solid var(--brass);
+  outline-offset: 1px;
+}
+
+.form textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.form-message {
+  font-size: 0.88rem;
+  font-weight: 600;
+  min-height: 1.2em;
+}
+
+.form-message.error {
+  color: var(--error);
+}
+
+.form-message.success {
+  color: var(--success);
+}
+
+/* Add-review page (no split layout — content page instead) */
+
+main .content > form.form {
+  margin: 0 auto;
+}
+
+/* ---------------------------------------------------------
+   Footer
+   --------------------------------------------------------- */
+
+footer {
+  background: var(--ink);
+  color: var(--cream-deep);
+  text-align: center;
+  padding: 22px;
+  font-size: 0.82rem;
+  letter-spacing: 0.02em;
+  border-top: 3px solid var(--brass);
+}
+
+/* ---------------------------------------------------------
+   Responsive
+   --------------------------------------------------------- */
+
+@media (max-width: 860px) {
+  .auth-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-photo {
+    min-height: 220px;
+  }
+}
+
+@media (max-width: 640px) {
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  nav {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .content {
+    padding: 0 16px 48px;
+  }
+
+  .hero {
+    min-height: 34vh;
+  }
+}

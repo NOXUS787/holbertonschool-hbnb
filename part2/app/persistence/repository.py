@@ -1,4 +1,33 @@
-class InMemoryRepository:
+from abc import ABC, abstractmethod
+
+
+class Repository(ABC):
+    @abstractmethod
+    def add(self, obj):
+        pass
+
+    @abstractmethod
+    def get(self, obj_id):
+        pass
+
+    @abstractmethod
+    def get_all(self):
+        pass
+
+    @abstractmethod
+    def update(self, obj_id, data):
+        pass
+
+    @abstractmethod
+    def delete(self, obj_id):
+        pass
+
+    @abstractmethod
+    def get_by_attribute(self, attr_name, attr_value):
+        pass
+
+
+class InMemoryRepository(Repository):
     def __init__(self):
         self._storage = {}
 
@@ -14,20 +43,15 @@ class InMemoryRepository:
     def update(self, obj_id, data):
         obj = self.get(obj_id)
         if obj:
-            for key, value in data.items():
-                setattr(obj, key, value)
-            obj.save()
-            return obj
-        return None
+            obj.update(data)
 
     def delete(self, obj_id):
         if obj_id in self._storage:
             del self._storage[obj_id]
-            return True
-        return False
 
-    def get_by_attribute(self, attr, value):
-        for obj in self._storage.values():
-            if getattr(obj, attr, None) == value:
-                return obj
-        return None
+    def get_by_attribute(self, attr_name, attr_value):
+        return next(
+            (obj for obj in self._storage.values()
+             if getattr(obj, attr_name, None) == attr_value),
+            None
+        )

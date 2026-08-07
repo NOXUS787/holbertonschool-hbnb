@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HBnB — Place details</title>
+  <link rel="icon" href="images/icon.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="brand">
+      <img src="images/logo.png" alt="HBnB logo" class="logo">
+      <span class="brand-name">HBnB</span>
+    </a>
+    <nav>
+      <a href="index.html">Places</a>
+      <a href="login.html" id="login-link" class="login-button">Login</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="place-hero" style="display: none;">
+      <div class="hero-inner">
+        <span class="eyebrow">Featured stay</span>
+        <h1 id="place-hero-title">&nbsp;</h1>
+        <hr class="hero-rule">
+      </div>
+    </section>
+
+    <div class="content">
+      <section id="place-details" aria-live="polite">
+        <!-- Place details are injected here by scripts.js -->
+      </section>
+
+      <section id="reviews">
+        <h2>Reviews</h2>
+        <div id="reviews-list">
+          <!-- Review cards are injected here by scripts.js -->
+        </div>
+
+        <div id="add-review" style="display: none;">
+          <h3>Leave a review</h3>
+          <a href="add_review.html" id="add-review-link" class="details-button">Write a review</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2026 HBnB. All rights reserved.
+  </footer>
+
+  <script src="scripts.js"></script>
+</body>
+</html>
